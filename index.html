@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Application with Options</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+            transition: background-color 0.5s;
+        }
+        input, button, select {
+            padding: 10px;
+            margin: 5px;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <h2>Favourite things 🚀</h2>
+
+    <!-- Name input -->
+    <input type="text" id="name" placeholder="Enter your nick name"><br>
+
+    <!-- Color option -->
+    <label for="color">Choose your favorite color: </label>
+    <select id="color">
+        <option value="">--Select--</option>
+        <option value="lightblue">Light Blue</option>
+        <option value="lightgreen">Light Green</option>
+        <option value="lightpink">Light Pink</option>
+        <option value="lightyellow">Light Yellow</option>
+    </select><br>
+
+    <!-- Fruit option -->
+    <label for="fruit">Choose your favorite fruit: </label>
+    <select id="fruit">
+        <option value="">--Select--</option>
+        <option value="🍎">Apple</option>
+        <option value="🍌">Banana</option>
+        <option value="🍇">Grapes</option>
+        <option value="🍊">Orange</option>
+    </select><br>
+
+    <!-- Buttons -->
+    <button onclick="showResult()">Submit</button>
+    <button onclick="resetForm()">Reset</button>
+
+    <!-- Output message -->
+    <p id="message"></p>
+
+    <script>
+        function showResult() {
+            let name = document.getElementById("name").value;
+            let color = document.getElementById("color").value;
+            let fruit = document.getElementById("fruit").value;
+
+            let msg = "";
+
+            if (name) {
+                msg += "Hello, " + name + "! 👋<br>";
+            } else {
+                msg += "Please enter your name.<br>";
+            }
+
+            if (color) {
+                document.body.style.backgroundColor = color;
+                msg += "Your favorite color is " + color + ". 🎨<br>";
+            }
+
+            if (fruit) {
+                msg += "Your favorite fruit is " + fruit;
+            }
+
+            document.getElementById("message").innerHTML = msg;
+        }
+
+        function resetForm() {
+            document.getElementById("name").value = "";
+            document.getElementById("color").value = "";
+            document.getElementById("fruit").value = "";
+            document.getElementById("message").innerHTML = "";
+            document.body.style.backgroundColor = "white";
+        }
+    </script>
+</body>
+</html>
